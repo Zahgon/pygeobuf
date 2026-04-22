@@ -5,8 +5,8 @@ __version__ = '2.0.1'
 
 
 def encode(*args):
-    return Encoder().encode(*args)
+    pass
 
 
 def decode(*args):
-    return Decoder().decode(*args)
+    pass

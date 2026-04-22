@@ -24,10 +24,7 @@ logging.basicConfig(stream=sys.stderr, level=logging.INFO)
 
 def print_version(ctx, param, value):
     """Print module version and exit."""
-    if not value or ctx.resilient_parsing:
-        return
-    click.echo(geobuf.__version__)
-    ctx.exit()
+    pass
 
 
 @click.group(help="Pygeobuf command line interface.")
@@ -45,34 +42,11 @@ def cli():
               help="Encode Z coordinate values as well as X, Y.")
 def encode(precision, with_z):
     """Given GeoJSON on stdin, writes a geobuf file to stdout."""
-    logger = logging.getLogger('geobuf')
-    stdin = click.get_text_stream('stdin')
-    sink = click.get_binary_stream('stdout')
-    try:
-        data = json.load(stdin)
-        pbf = geobuf.encode(
-            data,
-            precision if precision >= 0 else 6,
-            3 if with_z else 2)
-        sink.write(pbf)
-        sys.exit(0)
-    except Exception:
-        logger.exception("Failed. Exception caught")
-        sys.exit(1)
+    pass
 
 
 @cli.command(short_help="Decode a Geobuf byte string.")
 def decode():
     """Given a Geobuf byte string on stdin, write a GeoJSON feature
     collection to stdout."""
-    logger = logging.getLogger('geobuf')
-    stdin = click.get_binary_stream('stdin')
-    sink = click.get_text_stream('stdout')
-    try:
-        pbf = stdin.read()
-        data = geobuf.decode(pbf)
-        json.dump(data, sink)
-        sys.exit(0)
-    except Exception:
-        logger.exception("Failed. Exception caught")
-        sys.exit(1)
+    pass
